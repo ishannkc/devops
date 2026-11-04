@@ -32,7 +32,7 @@ v1: tag(optional), if not given will be set to latest by default
 Verify using 'docker images' command
 
 ### 4. Run the Container
-    docker run -p <HOST_PORT>:<CONTAINER_PORT>:v1
+    docker run -p <HOST_PORT>:<CONTAINER_PORT> <Project_name>:v1
 
 -p: publish
 <HOST_PORT>: port on our local machine that we will navigate on the browser
