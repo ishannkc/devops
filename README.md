@@ -10,7 +10,7 @@ It includes notes, practice code, and projects organized by modules.
 1. Containers and Docker
 2. Deployment
 3. Continuous Integration(CI)
-4. Continuous Delivery
+4. Continuous Delivery(CD)
 5. CDNs
 
 ---
