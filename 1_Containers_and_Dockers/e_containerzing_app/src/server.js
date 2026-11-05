@@ -82,6 +82,7 @@ function renderLayout(title, body) {
         <ul class='nav-links'>
           <li><a href='/'>Home</a></li>
           <li><a href='/new'>New</a></li>
+          <li><a href='/new'>FAQs</a></li>
           <li><a href='https://github.com' target='_blank' rel='noopener'>Repo</a></li>
         </ul>
       </nav>

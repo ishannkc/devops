@@ -14,3 +14,10 @@ target=/app : path to the folder in our container we're binding to
 2. Restart the Container to reflect the changes(if used Nodemon, will restart automatically)
     docker stop <container_name>
     docker start <container_name>
+
+###  Challenge:
+ 1. Add a bind mount to your app. 
+ 2. Add a FAQs item to the menu.
+ 3. Stop and start your container to see the persistence. 
+
+ hint.md for help.
