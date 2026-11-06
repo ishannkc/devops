@@ -1,0 +1,5 @@
+logs
+*.log
+mode_modules
+.env
+dreams.db
