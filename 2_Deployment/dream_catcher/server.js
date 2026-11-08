@@ -13,10 +13,18 @@ const app = express();
 
 /*
 Challenge:
-  1. Push this code to GitHub.
-  hint.md for git command help.
+  1. Do npm install (the usual install)
+  2. Do npm run dev
+      - See the app start with nodemon
+	3. Stop the server with CTRL+c
+  4. Do 'npm ci --omit=dev'
+  5. Do 'npm run dev' 
+      - You should get an error telling you nodemon is not found.
+  6. Do 'npm start'. 
+      - The app should start as normal but without nodemon.
 */
 
+// Security headers middleware
 if (process.env.NODE_ENV === 'production'){
   app.use(helmet());
 }
