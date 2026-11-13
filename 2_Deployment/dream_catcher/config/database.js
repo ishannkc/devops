@@ -1,33 +1,23 @@
-import sqlite3 from 'sqlite3';
-import { open } from 'sqlite';
-import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
+import pool from './database.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const dbPath = process.env.DATABASE_PATH || join(dirname(__dirname), 'dreams.db');
-
-let db = null;
-
-export async function getDatabase() {
-  if (!db) {
-    db = await open({
-      filename: dbPath,
-      driver: sqlite3.Database
-    });
-    
-    // Enable foreign keys
-    await db.exec('PRAGMA foreign_keys = ON');
-  }
-  return db;
+// Create dreams table if it doesn't exist
+export async function initDatabase() {
+  const client = await pool.connect();
+  try {
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS dreams (
+        id SERIAL PRIMARY KEY,
+        dream_text TEXT NOT NULL,
+        interpretation TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    console.log('Database initialized');
+  } catch (error) {
+    console.error('Database initialization error:', error);
+  } finally {
+    client.release();
+  } 
 }
 
-export async function closeDatabase() {
-  if (db) {
-    await db.close();
-    db = null;
-  }
-}
-
-export default { getDatabase, closeDatabase };
+export default pool;
