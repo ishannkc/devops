@@ -1,7 +1,7 @@
 ## Github Actions
 Use to create automated checks for our code when it's pushed to GitHub.
 
-Describe the workflow in a YAML file in the .github folder inside the workflow folder as a .yml file.
+Describe the workflow in a YAML file in the .github/workflows/<name>.yml file.
 
 Eg; ci.yml
     name: CI -> (can name it anything we want)
