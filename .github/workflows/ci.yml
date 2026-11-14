@@ -3,12 +3,19 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - '3_Continuous_Integration/proj/**'
   pull_request:
     branches: [main]
+    paths:
+      - '3_Continuous_Integration/proj/**'
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 3_Continuous_Integration/proj
 
     steps:
       - name: Check out code
@@ -21,8 +28,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-
-      # Challenge: Add a step that runs our format check command. Name it "Check formatting"
 
       - name: Check formatting
         run: npm run format:check
