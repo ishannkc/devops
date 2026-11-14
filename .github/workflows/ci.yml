@@ -2,32 +2,30 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
-    paths:
-      - '3_Continuous_Integration/proj/**'
+    branches: [main]
   pull_request:
-    branches: [ main ]
-    paths:
-      - '3_Continuous_Integration/proj/**'
+    branches: [main]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: 3_Continuous_Integration/proj
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '18'
+          node-version: '24'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      # Challenge: Add a step that runs our format check command. Name it "Check formatting"
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Run tests
         run: npm test

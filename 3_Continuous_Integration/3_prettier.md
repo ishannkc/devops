@@ -22,3 +22,10 @@ Create .prettierrc file
      }
 
 https://prettier.io/docs/options
+
+**.prettierignore** to ignore files to format(default skips package and node_modules)
+
+**Adding prettier to github actions workflow is ideal**
+
+    - name: Check formatting
+       run: npm run format:check
