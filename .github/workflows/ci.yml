@@ -9,6 +9,9 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 3_Continuous_Integration/proj
 
     steps:
       - name: Check out code
