@@ -11,3 +11,14 @@ Common Tool to use: Prettier
     "format": "prettier . --write", -> re-writes into proper styling
     "format:check": "prettier . --check", -> checks if the formatting is correct or not
     }
+
+**Set up a config file that will let us tweak the default Prettier Rules**
+
+Create .prettierrc file
+    Write it in JSON
+    Eg:
+     {
+        "singleQuote": true -> all quotations to be single
+     }
+
+https://prettier.io/docs/options
