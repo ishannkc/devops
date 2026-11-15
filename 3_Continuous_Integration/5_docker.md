@@ -27,7 +27,7 @@
       - name: Login to Docker Hub -> login to docker hub
         uses: docker/login-action@v3
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }} -> username and dockerhub_token set from github secret keys
+          username: ${{ vars.DOCKERHUB_USERNAME }} -> username and dockerhub_token set from github secret keys and variables
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push Docker image -> build the image in the github runner and push to Docker Hub
@@ -38,3 +38,25 @@
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/cicd:latest
             ${{ vars.DOCKERHUB_USERNAME }}/cicd:${{ github.sha }}
+
+*Getting Personal Access Token from Docker Hub(dockerhub_token)*
+- Go to Account Settings
+- Click Personal Access Tokens
+- Click Generate New Token
+- Fill in Details(Repo Read & Write)
+- Generate Token
+
+*Setting the Access Token and Keys in Github Variables & Secrets*
+- Go to the Repo Settings
+- Scroll down, and click Secrets and Variables
+- Click Actions
+- Select Repository Secret
+- Give Name: DOCKERHUB_TOKEN
+       Secret: Paste the Personal Access Token from Docker Hub
+- Click Add Secret
+
+- *For username(it can be public)*
+- Select Variables
+- Give Name: DOCKERHUB_USERNAME
+       Value: <your dockerhub username>
+- Click Add Variable
