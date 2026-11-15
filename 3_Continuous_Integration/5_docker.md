@@ -36,8 +36,8 @@
           context: . -> '.' means use the root directory
           push: true  -> pushes the image to docker hub
           tags: |
-            ${{ vars.DOCKERHUB_USERNAME }}/cicd:latest
-            ${{ vars.DOCKERHUB_USERNAME }}/cicd:${{ github.sha }}
+            ${{ vars.DOCKERHUB_USERNAME }}/<repo_name>:<tag>
+            ${{ vars.DOCKERHUB_USERNAME }}/<repo_name>:${{ github.sha }}
 
 *Getting Personal Access Token from Docker Hub(dockerhub_token)*
 - Go to Account Settings
