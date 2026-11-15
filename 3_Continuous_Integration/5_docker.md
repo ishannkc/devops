@@ -14,3 +14,27 @@
 2. Add the docker build and run command to the package.json script
     "docker:build": "docker build -t cicd .",
     "docker:run": "docker run -p 3000:3000 --init --rm cicd",
+
+3. Add Docker to YAML file
+     build-and-push: -> separate job to keep things cleaner
+    runs-on: ubuntu-latest
+    needs: build-and-test -> only executes if build-and-test job succeeds
+    if: github.event_name == 'push' 
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Login to Docker Hub -> login to docker hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }} -> username and dockerhub_token set from github secret keys
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image -> build the image in the github runner and push to Docker Hub
+        uses: docker/build-push-action@v6
+        with:
+          context: . -> '.' means use the root directory
+          push: true  -> pushes the image to docker hub
+          tags: |
+            ${{ vars.DOCKERHUB_USERNAME }}/cicd:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/cicd:${{ github.sha }}
