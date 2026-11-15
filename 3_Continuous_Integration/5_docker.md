@@ -37,7 +37,7 @@
           push: true  -> pushes the image to docker hub
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/<repo_name>:<tag>
-            ${{ vars.DOCKERHUB_USERNAME }}/<repo_name>:${{ github.sha }}
+            ${{ vars.DOCKERHUB_USERNAME }}/<repo_name>:${{ github.sha }} -> the github.sha tag is immutable(unique), so that we can differentiate the tags even it has the same name, it won't have the same github.sha
 
 *Getting Personal Access Token from Docker Hub(dockerhub_token)*
 - Go to Account Settings
