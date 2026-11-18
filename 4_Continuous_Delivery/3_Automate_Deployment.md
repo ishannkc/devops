@@ -1,5 +1,5 @@
 ## Automating Deployment
-- Add the deploy job in the ci.yml file after it has pushed the image to docker
+- Add the deploy job in the cicd.yml file after it has pushed the image to docker
     - name: Trigger render deploy
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }} // availale in render
