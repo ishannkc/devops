@@ -52,11 +52,9 @@ jobs:
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     # environment: production
-    strategy:
-      matrix:
-        project:
-          - "3_Continuous_Integration/proj"
-          - "4_Continuous_Delivery/proj"
+    defaults:
+      run:
+        working-directory: 4_Continuous_Delivery/proj
 
     steps:
       - name: Check out code
@@ -69,9 +67,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Use Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 4_Continuous_Delivery/proj/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -84,7 +84,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
-          context: ${{ matrix.project }}
+          context: 4_Continuous_Delivery/proj
           push: true
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/testrepo:latest
