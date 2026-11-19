@@ -24,3 +24,17 @@ needed so that database schema changes can be reflected on the db
 
 **Neon stores the migration history so that the same migration script cannot run again**
 
+
+## Expand and Contract pattern
+first, we expand the database so that both the old version and the new version can work, then we move over the app safely.
+once, nothing depends on the old shape anymore, we can track the db by removing the old column.
+
+**This pattern is a better and professional way to setup migrations in the CI/CD Pipeline, as migrations are very sensitive.
+
+### Step1: Expand: add the new column and write to both
+### Step2: Backfill: Copy old values into the new column
+### Step3: Prepare: add constraints and start using the new column
+### Step4: Switch: stop depending on the old column
+### Step5: Contract: remove the old column
+
+
