@@ -34,6 +34,19 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
 
 
 ### Step1: Expand: add the new column and write to both
+
+ *Adding a new column emailAddress without constraints*
+  const subscribers = pgTable('subscribers', {
+  id: serial('id').primaryKey(),
+  email: varchar('email', { length: 254 }).notNull().unique(),
+  emailAddress: varchar('email_address', { length: 254 }),
+});
+  *adding both columns to the api*
+  await db
+      .insert(subscribers)
+      .values({ email, emailAddress: email })
+
+
 ### Step2: Backfill: Copy old values into the new column
 ### Step3: Prepare: add constraints and start using the new column
 ### Step4: Switch: stop depending on the old column
