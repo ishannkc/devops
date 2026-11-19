@@ -22,6 +22,13 @@
       "when": 1795103020174,
       "tag": "0002_backfill_email_address",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795103600727,
+      "tag": "0003_wonderful_hairball",
+      "breakpoints": true
     }
   ]
 }

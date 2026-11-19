@@ -45,6 +45,7 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
   await db
       .insert(subscribers)
       .values({ email, emailAddress: email })
+    .onConflictDoNothing({ target: subscribers.email });
   run: npm run db:generate(make sure it is set up in package.json)
 
 ### Step2: Backfill: Copy old values into the new column
@@ -62,6 +63,19 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
 
 
 ### Step3: Prepare: add constraints and start using the new column
+*add the constraints to the new column*
+  email: varchar('email', { length: 254 }).notNull().unique(),
+  emailAddress: varchar('email_address', { length: 254 }).notNull().unique(),
+*update the target to reflect on the new column*
+     await db
+      .insert(subscribers)
+      .values({ email, emailAddress: email })
+      .onConflictDoNothing({ target: subscribers.emailAddress });
+  *generate the new migration file*
+    npm run db:generate
+  *deploy and verify*
+
+  
 ### Step4: Switch: stop depending on the old column
 ### Step5: Contract: remove the old column
 
