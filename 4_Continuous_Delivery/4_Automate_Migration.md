@@ -31,7 +31,7 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
 
 **This pattern is a better and professional way to setup migrations in the CI/CD Pipeline, as migrations are very sensitive.
 
-
+*Make sure to commit and verify the ci/cd pipeline works on each step*
 
 ### Step1: Expand: add the new column and write to both
 
@@ -77,6 +77,17 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
 
   
 ### Step4: Switch: stop depending on the old column
+*Remove the NotNull Constraint(any constraints) from the old column*
+   email: varchar('email', { length: 254 }).unique(),
+  emailAddress: varchar('email_address', { length: 254 }).notNull().unique(),
+*generate the new migration file*
+    npm run db:generate
+*update the api to no longer depend on the old column*
+  await db
+      .insert(subscribers)
+      .values({ emailAddress: email })
+      .onConflictDoNothing({ target: subscribers.emailAddress }); 
+*deploy and verify*
 ### Step5: Contract: remove the old column
 
 
