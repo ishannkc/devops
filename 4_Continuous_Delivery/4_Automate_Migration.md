@@ -41,7 +41,7 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
   email: varchar('email', { length: 254 }).notNull().unique(),
   emailAddress: varchar('email_address', { length: 254 }),
 });
-  *adding both columns to the api*
+  *adding both columns to the api*(POST ROUTE)
   await db
       .insert(subscribers)
       .values({ email, emailAddress: email })
@@ -88,6 +88,15 @@ once, nothing depends on the old shape anymore, we can track the db by removing 
       .values({ emailAddress: email })
       .onConflictDoNothing({ target: subscribers.emailAddress }); 
 *deploy and verify*
+
 ### Step5: Contract: remove the old column
+*since the old column no longer updates(as newer values will be set to NULL), we can delete it*
+  const subscribers = pgTable('subscribers', {
+  id: serial('id').primaryKey(),
+  emailAddress: varchar('email_address', { length: 254 }).notNull().unique(),
+  });
+*generate the new migration file*
+    npm run db:generate
+*deploy and verify*
 
 
