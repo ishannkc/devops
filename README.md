@@ -1,6 +1,6 @@
 # Learning DevOps - Scrimba
 
-This repository contains work from the **Fullstack Developer Path** course on [Scrimba](https://scrimba.com/intro-to-devops-c0tjgdu6ks).  
+This repository contains work from the **Intro to DevOps** course on [Scrimba](https://scrimba.com/intro-to-devops-c0tjgdu6ks).  
 It includes notes, practice code, and projects organized by modules.  
 
 ---
